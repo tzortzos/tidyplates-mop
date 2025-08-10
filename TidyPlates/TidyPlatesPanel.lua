@@ -138,7 +138,7 @@ local function ApplyPanelSettings()
 	-- Load Hub Profile
 	ActiveProfile = DefaultProfile
 
-	local currentSpec = GetSpecialization()
+	local currentSpec = C_SpecializationInfo.GetSpecialization()
 
 	if currentSpec == 4 then
 		ActiveProfile = TidyPlatesOptions.FourthSpecProfile
@@ -150,7 +150,7 @@ local function ApplyPanelSettings()
 		ActiveProfile = TidyPlatesOptions.FirstSpecProfile
 	end
 
-	local _, specname = GetSpecializationInfo(currentSpec)
+	local _, specname = GetSpecializationInfoByID(currentSpec)
 
 	local theme = TidyPlates:GetTheme()
 
@@ -225,12 +225,12 @@ local function OnRefresh(panel)
 	------------------------
 	-- Spec Notes
 	------------------------
-	local currentSpec = GetSpecialization()
+	local currentSpec = C_SpecializationInfo.GetSpecialization()
 
 	------------------------
 	-- First Spec Details
 	------------------------
-	local id, name = GetSpecializationInfo(1)
+	local id, name = C_SpecializationInfo.GetSpecialization(1)
 
 	if name then
 		if currentSpec == 1 then name = name.." (Active)" end
@@ -239,7 +239,7 @@ local function OnRefresh(panel)
 	------------------------
 	-- Second Spec Details
 	------------------------
-	local id, name = GetSpecializationInfo(2)
+	local id, name = C_SpecializationInfo.GetSpecialization(2)
 
 	if name then
 		if currentSpec == 2 then name = name.." (Active)" end
@@ -248,7 +248,7 @@ local function OnRefresh(panel)
 	------------------------
 	-- Third Spec Details
 	------------------------
-	local id, name = GetSpecializationInfo(3)
+	local id, name = C_SpecializationInfo.GetSpecialization(3)
 
 	if name then
 		if currentSpec == 3 then name = name.." (Active)" end
@@ -259,7 +259,7 @@ local function OnRefresh(panel)
 	------------------------
 	-- Fourth Spec Details
 	------------------------
-	local id, name = GetSpecializationInfo(4)
+	local id, name = C_SpecializationInfo.GetSpecialization(4)
 
 	if name then
 		if currentSpec == 4 then name = name.." (Active)" end

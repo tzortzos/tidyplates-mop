@@ -84,15 +84,17 @@ function TidyPlatesWidgets.CreateComboPointWidget(parent)
     end]]
 
 	if not isEnabled then
-        blizzClassNameplate = NamePlateDriverFrame:GetClassNameplateBar()
-        if blizzClassNameplate then
-            blizzClassNameplate:Hide()
-            function blizzClassNameplate:ShowNameplateBar()
-            end
-        else
-            function ClassNameplateBar:ShowNameplateBar()
-            end
+        local _, class = UnitClass("player")
+		if class == "ROGUE" then
+			blizzClassNameplate = ClassNameplateBarRogueFrame
+		elseif class == "MONK" then
+			blizzClassNameplate = ClassNameplateBarWindwalkerFrame
+		elseif class == "DRUID" then
+			blizzClassNameplate = ClassNameplateBarFeralFrame
         end
+		if blizzClassNameplate then
+			blizzClassNameplate:Hide()
+		end
 
         local widget = CreateFrame("Frame", nil, WorldFrame)
         widgetFrame = widget
