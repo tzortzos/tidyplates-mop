@@ -17,7 +17,7 @@ TankWatcher:SetScript(
     "OnEvent",
     function(frame, event, ...)
         local oldRole = playerTankRole
-        playerTankRole = GetSpecializationRole(GetSpecialization()) == "TANK"
+        playerTankRole = GetSpecializationRole(C_SpecializationInfo.GetSpecialization()) == "TANK"
         if playerTankRole ~= oldRole then
             TidyPlates:RequestUpdate()
         end
